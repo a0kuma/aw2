@@ -1,12 +1,12 @@
 $date
-  2026-06-07 14:16:50 +0800
+  2026-06-07 15:02:00 +0800
 $end
 $version
   toyota_obd1_sim.py
 $end
 $timescale 1 us $end
 $scope module toyota_obd1 $end
-$var wire 1 ! gpio21_to_d7 $end
+$var wire 1 ! gpio21_to_d2 $end
 $upscope $end
 $enddefinitions $end
 $dumpvars

@@ -2,7 +2,7 @@
 """Toyota OBD1 VF1 signal simulator for Raspberry Pi GPIO.
 
 Default wiring for this workspace:
-  Raspberry Pi BCM GPIO21 -> Arduino D7
+  Raspberry Pi BCM GPIO21 -> Arduino D2
   Raspberry Pi GND        -> Arduino GND
 
 The generated waveform matches the edge-duration decoder used by
@@ -234,7 +234,7 @@ def write_vcd(path: Path, transitions: Sequence[Transition]) -> None:
         fh.write("$end\n")
         fh.write("$timescale 1 us $end\n")
         fh.write("$scope module toyota_obd1 $end\n")
-        fh.write("$var wire 1 ! gpio21_to_d7 $end\n")
+        fh.write("$var wire 1 ! gpio21_to_d2 $end\n")
         fh.write("$upscope $end\n")
         fh.write("$enddefinitions $end\n")
         fh.write("$dumpvars\n")
@@ -255,7 +255,7 @@ def write_gtkw(path: Path, vcd_path: Path) -> None:
         fh.write("[size] 1200 700\n")
         fh.write("[pos] -1 -1\n")
         fh.write("@28\n")
-        fh.write("toyota_obd1.gpio21_to_d7\n")
+        fh.write("toyota_obd1.gpio21_to_d2\n")
 
 
 def sleep_until(deadline: float) -> None:

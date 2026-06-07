@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end Raspberry Pi GPIO21 -> Arduino D7 Toyota OBD1 loopback test."""
+"""End-to-end Raspberry Pi GPIO21 -> Arduino D2 Toyota OBD1 loopback test."""
 
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ def read_available_lines(port: serial.Serial, seconds: float) -> list[str]:
 
 
 def build_arg_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Run the physical GPIO21-to-D7 loopback test.")
+    parser = argparse.ArgumentParser(description="Run the physical GPIO21-to-D2 loopback test.")
     parser.add_argument("--port", default="/dev/ttyUSB0")
     parser.add_argument("--baud", type=int, default=115200)
     parser.add_argument("--gpio", type=int, default=21)

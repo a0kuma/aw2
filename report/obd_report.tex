@@ -18,7 +18,7 @@
 }
 
 \title{Toyota OBD1 Bench Simulator and Arduino Receiver}
-\author{Raspberry Pi GPIO21 to Arduino D7}
+\author{Raspberry Pi GPIO21 to Arduino D2}
 \date{2026-06-07}
 
 \begin{document}
@@ -30,7 +30,7 @@ The task was to build a Raspberry Pi based Toyota OBD1 signal simulator.
 The Arduino acts as the receiver, so the Python simulator is the reverse of
 the Arduino receive logic.  The bench wire is:
 \[
-  \text{Raspberry Pi BCM GPIO21} \rightarrow \text{Arduino D7}.
+  \text{Raspberry Pi BCM GPIO21} \rightarrow \text{Arduino D2}.
 \]
 Only the CH340 USB serial path is used for Arduino status.  The display,
 SD-card, EEPROM, injector, and button peripherals from the reference project
@@ -69,7 +69,7 @@ the simulated source.  Grounds must be common.
 
   \draw (pigpio) node[left=2pt] {\small GPIO21}
     to[R,l=$1\,\mathrm{k\Omega}$] (unopin)
-    node[right=2pt] {\small D7};
+    node[right=2pt] {\small D2};
 
   \draw (pignd) node[left=2pt] {\small GND}
     -- (unognd) node[right=2pt] {\small GND};
@@ -158,9 +158,9 @@ single longer level; the Arduino reconstructs bit count from edge spacing.}
     \texttt{waveforms/hardware\_loopback\_gpio21.gtkw}
 \end{itemize}
 
-The Arduino uses the ATmega328P pin-change interrupt for D7 because D7 is not
-one of the Uno external interrupt pins.  The packet decode state machine is
-otherwise kept equivalent to the reference edge-duration logic.
+The Arduino uses the Uno D2 external interrupt, matching the reference
+receiver.  The packet decode state machine is otherwise kept equivalent to
+the reference edge-duration logic.
 
 \section{Build, Upload, and Test}
 
@@ -197,7 +197,7 @@ python3 python_code_aka_obd1_simulator/hardware_loopback_test.py \
 Result:
 
 \begin{verbatim}
-READY toyota_obd1_receiver input=D7 serial=115200 bit_cell_ms=8
+READY toyota_obd1_receiver input=D2 serial=115200 bit_cell_ms=8
 PACKET id=0x0 bytes=15 raw=00 12 67 5F 2C 01 E4 00 3C 80 00 20 82 08 30
 PACKET id=0x0 bytes=15 raw=00 12 67 5F 2C 01 E4 00 3C 80 00 20 82 08 30
 PACKET id=0x0 bytes=15 raw=00 12 67 5F 2C 01 E4 00 3C 80 00 20 82 08 30

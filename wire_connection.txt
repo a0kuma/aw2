@@ -1,5 +1,5 @@
 
-arduino:pin D7
+arduino:pin D2
 is connected to 
 this computer (the rpi) gpio21
 
