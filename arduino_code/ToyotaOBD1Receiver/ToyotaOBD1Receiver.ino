@@ -22,6 +22,18 @@
 #define OBD_TPS 7
 #define OBD_SPD 8
 #define OBD_OXSENS 9
+#define OBD_AFTER_START_ENRICH 11
+#define OBD_COLD_ENGINE 12
+#define OBD_KNOCK 13
+#define OBD_LAMBDA_FEEDBACK 14
+#define OBD_EXTRA_ENRICH 15
+#define OBD_STARTER 16
+#define OBD_IDLE_SWITCH 17
+#define OBD_A_C 18
+#define OBD_NEUTRAL 19
+#define OBD_MIX1_RICH 20
+#define OBD_MIX2_RICH 21
+#define OBD_FLAG_BYTES 15
 
 volatile uint8_t ToyotaNumBytes = 0;
 volatile uint8_t ToyotaID = 0;
@@ -84,6 +96,39 @@ float getOBDdata(byte OBDdataIDX) {
     case OBD_OXSENS:
       returnValue = (float)ToyotaData[OBD_OXSENS] * 0.01953125;
       break;
+    case OBD_AFTER_START_ENRICH:
+      returnValue = bitRead(ToyotaData[11], 0);
+      break;
+    case OBD_COLD_ENGINE:
+      returnValue = bitRead(ToyotaData[11], 1);
+      break;
+    case OBD_KNOCK:
+      returnValue = bitRead(ToyotaData[11], 4);
+      break;
+    case OBD_LAMBDA_FEEDBACK:
+      returnValue = bitRead(ToyotaData[11], 5);
+      break;
+    case OBD_EXTRA_ENRICH:
+      returnValue = bitRead(ToyotaData[11], 6);
+      break;
+    case OBD_STARTER:
+      returnValue = bitRead(ToyotaData[12], 0);
+      break;
+    case OBD_IDLE_SWITCH:
+      returnValue = bitRead(ToyotaData[12], 1);
+      break;
+    case OBD_A_C:
+      returnValue = bitRead(ToyotaData[12], 2);
+      break;
+    case OBD_NEUTRAL:
+      returnValue = bitRead(ToyotaData[13], 3);
+      break;
+    case OBD_MIX1_RICH:
+      returnValue = bitRead(ToyotaData[14], 4);
+      break;
+    case OBD_MIX2_RICH:
+      returnValue = bitRead(ToyotaData[14], 5);
+      break;
     default:
       returnValue = 9999.99;
       break;
@@ -131,6 +176,30 @@ static void printDecodedPacket(uint8_t id, const uint8_t *data, uint8_t count) {
     Serial.print(F("kmh O2="));
     Serial.print(getOBDdata(OBD_OXSENS), 2);
     Serial.print(F("V"));
+  }
+  if (count >= OBD_FLAG_BYTES) {
+    Serial.print(F(" | AFTER_START_ENRICH="));
+    Serial.print(getOBDdata(OBD_AFTER_START_ENRICH), 0);
+    Serial.print(F(" COLD_ENGINE="));
+    Serial.print(getOBDdata(OBD_COLD_ENGINE), 0);
+    Serial.print(F(" KNOCK="));
+    Serial.print(getOBDdata(OBD_KNOCK), 0);
+    Serial.print(F(" LAMBDA_FB="));
+    Serial.print(getOBDdata(OBD_LAMBDA_FEEDBACK), 0);
+    Serial.print(F(" EXTRA_ENRICH="));
+    Serial.print(getOBDdata(OBD_EXTRA_ENRICH), 0);
+    Serial.print(F(" STARTER="));
+    Serial.print(getOBDdata(OBD_STARTER), 0);
+    Serial.print(F(" IDLE_SWITCH="));
+    Serial.print(getOBDdata(OBD_IDLE_SWITCH), 0);
+    Serial.print(F(" A_C="));
+    Serial.print(getOBDdata(OBD_A_C), 0);
+    Serial.print(F(" NEUTRAL="));
+    Serial.print(getOBDdata(OBD_NEUTRAL), 0);
+    Serial.print(F(" MIX1_RICH="));
+    Serial.print(getOBDdata(OBD_MIX1_RICH), 0);
+    Serial.print(F(" MIX2_RICH="));
+    Serial.print(getOBDdata(OBD_MIX2_RICH), 0);
   }
   Serial.println();
 }
